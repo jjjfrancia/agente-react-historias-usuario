@@ -8,16 +8,14 @@ La entrevista es simulada, con fines didácticos (`datos/entrevista_simulada.md`
 
 ## Cómo se corre
 
-```
-py -3.14 -m pip install -r requirements.txt
-py -3.14 generar_pdf.py                         # datos/entrevista_pos.pdf
-set AGENTE_MODELO=anthropic/claude-sonnet-5-5   # o gemini/gemini-2.5-flash, con su clave
-set ANTHROPIC_API_KEY=...                        # o GEMINI_API_KEY=...
-py -3.14 agente.py
-```
-
-Durante la corrida el agente se detiene a pedir la aprobación del Product Goal: Enter lo aprueba,
-otro texto lo corrige y `n` lo rechaza.
+1. Instala lo necesario y genera el PDF de la entrevista:
+   ```
+   py -3.14 -m pip install -r requirements.txt
+   py -3.14 generar_pdf.py
+   ```
+2. Copia `.env.example` como `.env`, en esta misma carpeta, y pon el modelo y tus claves.
+3. Abre `abrir_pagina.bat`: se abre la página en http://localhost:8620/. Elige cuándo grabar en
+   Azure DevOps y pulsa **Correr agente**.
 
 Pruebas unitarias (sin modelo, cero tokens): `py -3.14 -m pytest tests -q`
 

@@ -8,3 +8,4 @@ prompt_agente_arquitectura.md
 prompt_agente_lider_tecnico.md
 prompt_agente_testing.md
 *.pptx
+.env

@@ -7,7 +7,7 @@
 - No duplica: si un título ya existe en el proyecto, lo salta y lo dice.
 - No toca IterationPath ni estimaciones.
 
-Credenciales, nunca en el código: entorno o ~/.cortex_secrets/azdo.env (AZDO_ORG, AZDO_PROJECT, AZDO_PAT).
+Credenciales, nunca en el código: entorno o el archivo .env de esta carpeta (AZDO_ORG, AZDO_PROJECT, AZDO_PAT).
 El PAT necesita alcance Work Items (lectura y escritura).
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ from html import escape
 from pathlib import Path
 
 API = '7.0'
-SECRETOS = Path.home() / '.cortex_secrets' / 'azdo.env'
+SECRETOS = Path(__file__).resolve().parent / '.env'
 ETIQUETA = 'agente-react'
 
 

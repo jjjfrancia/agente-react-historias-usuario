@@ -1,9 +1,13 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-rem La clave de NVIDIA NIM sale de este archivo; no se escribe aqui.
-for /f "usebackq tokens=1,* delims==" %%a in ("%USERPROFILE%\.cortex_secrets\nvidia.env") do set "%%a=%%~b"
-set AGENTE_MODELO=openai/nvidia/nemotron-3-ultra-550b-a55b
+if not exist ".env" (
+  echo Falta el archivo .env en esta carpeta. Copia .env.example como .env y pon tus claves.
+  pause
+  exit /b 1
+)
+rem El modelo y las claves salen de .env; no se escriben aqui.
+for /f "usebackq eol=# tokens=1,* delims==" %%a in (".env") do set "%%a=%%~b"
 set PYTHONUTF8=1
 start "" http://localhost:8620/
 py -3.14 -u servidor.py

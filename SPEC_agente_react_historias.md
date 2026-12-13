@@ -213,15 +213,21 @@ por qué está apagado («espera a que termine la corrida», «no hay backlog to
 
 ## 5. Claves y configuración
 
-Las claves **nunca** van en el código ni en el repositorio.
+Todo va en un archivo `.env` en la carpeta del agente. Copia `.env.example` como `.env` y llénalo:
 
-| Qué | Dónde |
-|---|---|
-| Clave del modelo (ejemplo NVIDIA NIM) | `%USERPROFILE%\.cortex_secrets\nvidia.env` → `NVIDIA_NIM_API_KEY=...` |
-| Modelo | `abrir_pagina.bat` → `set AGENTE_MODELO=...` |
-| Azure DevOps | `%USERPROFILE%\.cortex_secrets\azdo.env` → `AZDO_ORG`, `AZDO_PROJECT`, `AZDO_PAT` |
+```
+AGENTE_MODELO=openai/nvidia/nemotron-3-ultra-550b-a55b
+NVIDIA_NIM_API_KEY=...
+AZDO_ORG=tu-organizacion
+AZDO_PROJECT=tu-proyecto
+AZDO_PAT=...
+```
 
-El PAT de Azure DevOps necesita el permiso *Work Items: Read & Write*.
+- `.env` está en `.gitignore`: las claves **nunca** van en el código ni en el repositorio.
+- Para otro modelo cambia `AGENTE_MODELO` y pon la clave de ese proveedor (`ANTHROPIC_API_KEY`,
+  `GEMINI_API_KEY`…).
+- El PAT de Azure DevOps necesita el permiso *Work Items: Read & Write*.
+- Después de cambiar `.env`, cierra la ventana del servidor y vuelve a abrir `abrir_pagina.bat`.
 
 ## 6. Pruebas
 
