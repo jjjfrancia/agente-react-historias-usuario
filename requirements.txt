@@ -1,0 +1,4 @@
+litellm
+pdfplumber
+fpdf2
+pytest

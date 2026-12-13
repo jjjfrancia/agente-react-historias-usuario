@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente ReAct · Historias de usuario para punto de venta</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Agente ReAct · Historias de usuario</h1>
+    <p class="sub">Punto de venta y cierre de caja · de la entrevista al Product Goal, el Product Backlog, el Sprint Goal y las historias refinadas</p>
+  </div>
+  <div class="controles">
+    <span id="chip" class="chip">sin corrida</span>
+    <span id="modelo" class="dato"></span>
+    <span id="gasto" class="dato"></span>
+    <select id="modo-azure" title="Cuándo se graba en Azure DevOps">
+      <option value="inicio" selected>Azure DevOps: grabar desde el inicio</option>
+      <option value="final">Azure DevOps: grabar al final</option>
+    </select>
+    <button id="correr">Correr agente</button>
+    <button id="azure" disabled>Grabar en Azure DevOps</button>
+  </div>
+</header>
+
+<section class="panel">
+  <h2>Cómo se procesa</h2>
+  <div id="diagrama" class="diagrama"></div>
+  <div class="react">
+    <div class="ciclo">
+      <div class="fase" id="f-pensar"><b>Pensar</b><span>el modelo razona qué le falta</span></div>
+      <div class="flecha">→</div>
+      <div class="fase" id="f-actuar"><b>Actuar</b><span>pide un tool; lo ejecuta el código</span></div>
+      <div class="flecha">→</div>
+      <div class="fase" id="f-observar"><b>Observar</b><span>el resultado vuelve al modelo</span></div>
+      <div class="flecha">↺</div>
+    </div>
+    <div id="ahora" class="ahora">Pulsa «Correr agente» para empezar.</div>
+  </div>
+</section>
+
+<main>
+  <section class="panel col">
+    <h2>Pensamiento del agente</h2>
+    <div id="linea" class="linea"></div>
+  </section>
+  <section class="panel col">
+    <h2>Resultados</h2>
+    <div id="azure-res"></div>
+    <div id="resultados"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
