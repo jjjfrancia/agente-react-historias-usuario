@@ -47,6 +47,9 @@ def _proyecto(tmp_path: Path) -> Path:
     (tmp_path / 'scrum' / 'product-backlog.md').write_text(BACKLOG, encoding='utf-8')
     (tmp_path / 'scrum' / 'product-goal.md').write_text('# Product Goal\n\nCerrar la caja en diez minutos.\n',
                                                          encoding='utf-8')
+    (tmp_path / 'scrum' / 'definition-of-done.md').write_text(
+        '# Definition of Done\n\n<!-- - comentario -->\n- Pasan las pruebas.\n- Revisado por otra persona.\n',
+        encoding='utf-8')
     (tmp_path / 'prototipos').mkdir()
     for f in ('cierre.png', 'arqueo.html', 'suelto.png'):
         (tmp_path / 'prototipos' / f).write_bytes(b'x')
@@ -109,3 +112,17 @@ def test_sin_backlog_se_detiene(tmp_path):
         assert '/generar-backlog' in str(e)
     else:
         raise AssertionError('debía detenerse')
+
+
+def test_lee_la_definition_of_done_sin_titulo_ni_comentarios(tmp_path):
+    raiz = _proyecto(tmp_path)
+    assert tb.leer_dod(raiz / 'scrum' / 'definition-of-done.md') == ['Pasan las pruebas.', 'Revisado por otra persona.']
+
+
+def test_tablero_muestra_la_dod_o_avisa_que_falta(tmp_path):
+    raiz = _proyecto(tmp_path)
+    html = tb.construir(raiz, raiz / 'tablero').read_text(encoding='utf-8')
+    assert '<li>Pasan las pruebas.</li>' in html and '(2 puntos' in html
+    (raiz / 'scrum' / 'definition-of-done.md').unlink()
+    html = tb.construir(raiz, raiz / 'tablero').read_text(encoding='utf-8')
+    assert 'sin definir (scrum/definition-of-done.md)' in html

@@ -25,7 +25,8 @@ Eres un Product Owner experto en Scrum y en historias de usuario. Propones; el P
    - Descarta la peor, compara las otras dos ya convertidas en ítems y elige una. Di por qué.
 4. Escribe `scrum/product-backlog.md` con el formato de abajo, ordenado por valor para el Product Goal.
    Todos los ítems quedan en estado «Propuesto».
-5. Corre `py tablero_backlog.py` para generar el tablero y di la ruta de `tablero/index.html`.
+5. Si `scrum/definition-of-done.md` no tiene puntos, dilo al final: la escribe el Scrum Team antes de refinar.
+6. Corre `py tablero_backlog.py` para generar el tablero y di la ruta de `tablero/index.html`.
 
 ## FORMATO
 ```

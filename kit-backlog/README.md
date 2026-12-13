@@ -14,7 +14,7 @@ tu-proyecto/
 │   ├── skills/actualizar-backlog/    /actualizar-backlog
 │   ├── skills/asociar-prototipos/    /asociar-prototipos
 │   └── agents/refinador-backlog.md   agente que refina cada ítem
-├── scrum/                            Product Goal, Sprint Goal y Product Backlog
+├── scrum/                            Product Goal, Sprint Goal, Product Backlog y Definition of Done
 ├── prototipos/                       aquí pones tus prototipos (PNG, JPG o HTML)
 └── tablero_backlog.py                genera el tablero web
 ```
@@ -22,6 +22,9 @@ tu-proyecto/
 Necesitas Claude Code y Python 3.10 o superior. El tablero no necesita librerías extra.
 
 ## 2. Usar, en este orden
+
+Antes de empezar, el Scrum Team revisa y ajusta `scrum/definition-of-done.md`: vale igual para todos los
+ítems y sin ella no se sabe cuándo un ítem está terminado. `/actualizar-backlog` no refina sin DoD.
 
 Abre Claude Code en la carpeta del proyecto (`claude`) y escribe:
 
@@ -37,7 +40,7 @@ Abre Claude Code en la carpeta del proyecto (`claude`) y escribe:
    ```
    Sin argumentos refina todos los «Propuesto». Para unos ítems: `/actualizar-backlog PB-01 PB-02`.
    Cada ítem lo refina el agente `refinador-backlog` con Self-Refine e INVEST y queda en «Refinado»,
-   con criterios Dado / cuando / entonces.
+   con criterios Dado / cuando / entonces, y avisa si algún punto de la Definition of Done no se podría cumplir.
 
 3. **Asociar los prototipos**: pon tus pantallas en `prototipos/` y escribe:
    ```
@@ -53,7 +56,7 @@ Cada skill regenera el tablero al terminar.
 py tablero_backlog.py
 ```
 
-Abre `tablero/index.html` en el navegador. Muestra el Product Goal y el Sprint Goal, los ítems en columnas
+Abre `tablero/index.html` en el navegador. Muestra el Product Goal, el Sprint Goal, la Definition of Done, los ítems en columnas
 por estado (Propuesto, Refinado, Listo, En Sprint, Hecho), con su historia, criterios y prototipo, y avisa de:
 - ítems sin prototipo,
 - prototipos que ningún ítem enlaza,

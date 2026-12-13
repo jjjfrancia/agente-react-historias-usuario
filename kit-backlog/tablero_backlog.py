@@ -4,6 +4,7 @@
 
 Lee:
 - scrum/product-goal.md y scrum/sprint-goal.md (el texto, sin el título).
+- scrum/definition-of-done.md: cada línea «- » es un punto de la Definition of Done.
 - scrum/product-backlog.md: un ítem por cada «### ID · Título», en el orden del archivo (lo decide el
   Product Owner), con sus campos «- **Campo:** valor», su «**Historia:**» y sus «**Criterios de aceptación**».
 - prototipos/: las imágenes y páginas que los ítems enlazan en su campo «Prototipo».
@@ -54,6 +55,11 @@ def texto_de(ruta: Path) -> str:
         return ''
     t = re.sub(r'<!--.*?-->', '', ruta.read_text(encoding='utf-8'), flags=re.S)
     return '\n'.join(l for l in t.splitlines() if not l.lstrip().startswith('#')).strip()
+
+
+def leer_dod(ruta: Path) -> list[str]:
+    """Los puntos de la Definition of Done: las líneas que empiezan con «- »."""
+    return [l.strip()[2:].strip() for l in texto_de(ruta).splitlines() if l.strip().startswith('- ')]
 
 
 def leer_backlog(texto: str) -> list[Item]:
@@ -140,7 +146,8 @@ def _columnas(items: list[Item]) -> list[tuple[str, list[Item]]]:
     return [(e, [it for it in items if (it.campo('Estado') or 'Sin estado') == e]) for e in ESTADOS + otros]
 
 
-def generar_html(items: list[Item], product_goal: str, sprint_goal: str, raiz: Path, salida: Path) -> str:
+def generar_html(items: list[Item], product_goal: str, sprint_goal: str, raiz: Path, salida: Path,
+                 dod: list[str] | None = None) -> str:
     rev = revisar_prototipos(items, raiz)
     avisos = []
     if rev['sin_prototipo']:
@@ -173,6 +180,8 @@ details {{ font-size: 13px; }}
 <header><h1>Product Backlog</h1><div class="meta">
 <p><b>Product Goal:</b> {escape(product_goal) or 'sin definir (scrum/product-goal.md)'}</p>
 <p><b>Sprint Goal:</b> {escape(sprint_goal) or 'sin definir (scrum/sprint-goal.md)'}</p>
+<details><summary><b>Definition of Done</b> ({len(dod or [])} puntos, vale para todos los ítems)</summary>
+<ul>{''.join(f'<li>{escape(d)}</li>' for d in dod or []) or '<li>sin definir (scrum/definition-of-done.md)</li>'}</ul></details>
 <p>{len(items)} ítems en el orden del Product Owner.</p></div></header>
 <div class="avisos">{''.join(f'<p>{a}</p>' for a in avisos)}</div>
 <main class="tablero">{cols}</main>
@@ -188,7 +197,8 @@ def construir(raiz: Path, salida: Path) -> Path:
     salida.mkdir(parents=True, exist_ok=True)
     pagina = salida / 'index.html'
     pagina.write_text(generar_html(items, texto_de(raiz / 'scrum' / 'product-goal.md'),
-                                   texto_de(raiz / 'scrum' / 'sprint-goal.md'), raiz, salida), encoding='utf-8')
+                                   texto_de(raiz / 'scrum' / 'sprint-goal.md'), raiz, salida,
+                                   leer_dod(raiz / 'scrum' / 'definition-of-done.md')), encoding='utf-8')
     return pagina
 
 
